@@ -133,7 +133,7 @@ dialog input{margin-top:6px}
 #strip.sparse:has(button:only-child){grid-template-columns:1fr}
 @media(max-width:700px){#strip.sparse{grid-template-columns:repeat(4,minmax(0,1fr))}.beats{gap:4px}.beats span{font-size:19px}#pattern{font-size:13px}#songs button{font-size:13px;padding:7px 10px}}
 </style>
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=2">
 </head>
 <body>
 <header><div class="wrap">
@@ -177,7 +177,7 @@ dialog input{margin-top:6px}
 </section>
 
 <div id="songStudio"><div class="row between" id="tools"><nav aria-label="โหมด"><button data-icon="play" aria-pressed="true">เล่นตาม</button><button data-icon="ear">ฝึกฟัง</button><button data-icon="music">แต่งเพลง</button></nav>
-<div class="row" id="songs"><button id="chang">เพลงช้าง</button><button id="loso">5 นาที · LOSO</button><button id="example">ลองแกะด้วย AI</button></div></div><div id="statusAI" role="status"></div>
+<div class="row" id="songs"><button id="chang">เพลงช้าง</button><button id="loso">5 นาที · LOSO</button><button id="somo">อยากลืมให้หมดใจ</button><button id="example">ลองแกะด้วย AI</button></div></div><div id="statusAI" role="status"></div>
 <section class="intro row between">
 <div><h1 id="title">เพลงช้าง</h1><p id="subtitle" class="small"></p></div>
 <div class="group" id="sources"><button id="lesson" data-icon="guitar">ฉบับฝึก</button><button id="youtube" data-icon="yt">YouTube</button></div>
@@ -235,6 +235,11 @@ dialog input{margin-top:6px}
 <div class="row between"><span class="eyebrow" id="current">คอร์ดตอนนี้</span><button class="ghost compact" id="preview" data-icon="speaker">ฟังทีละสาย</button></div>
 <div class="row between mid"><div><div id="chord">D</div><span class="small">ถัดไป </span><span id="next"></span></div><div id="shape"></div></div>
 <div class="row between"><span class="note" id="legend">× ข้ามสาย · ○ สายเปิด · 1 ชี้ 2 กลาง 3 นาง 4 ก้อย</span></div>
+<div id="livePanel" hidden>
+ <strong>แกะคอร์ดขณะเล่น YouTube</strong>
+ <div class="buttons"><button class="primary" id="listenTab">ฟังเสียงแท็บ</button><button id="listenMic">ฟังผ่านไมค์</button><button id="endLive" hidden>หยุดฟัง</button></div>
+ <div id="liveText" class="small" role="status"></div>
+</div>
 <span id="origin"></span><div class="row between" id="coach"><span id="motion" class="small">ดีดลง</span><select aria-label="รูปแบบการดีด" id="pattern"><option value="down">พื้นฐาน · ดีดลง</option><option value="pop">ป๊อป · ลงขึ้น</option></select></div>
 <div class="beats"><span>1 ↓</span><span>2 ↓</span><span>3 ↓</span><span>4 ↓</span></div>
 </section>
@@ -262,7 +267,7 @@ dialog input{margin-top:6px}
 </div>
 <p id="hint" class="small"></p><p id="notice" role="status"></p>
 </section>
-</div><footer class="row between"><span>OYA Guitar Studio · <a href="THIRD_PARTY.md">ChordMini</a></span><div id="losoRefs" class="row" hidden><a href="https://www.dochord.com/33869/" target="_blank" rel="noopener">คอร์ด 5 นาที</a><a href="https://chordify.net/chords/loso-songs/5-nath-chords" target="_blank" rel="noopener">โครงเพลง</a><a href="https://songbpm.com/%40loso/5-ywv3y" target="_blank" rel="noopener">จังหวะ</a></div><div id="changRefs" class="row"><a href="https://www.chordzaa.com/1002/" target="_blank" rel="noopener">อ้างอิงคอร์ด</a><a href="https://oho.ipst.ac.th/download/document/scratch2/stemscratch2.pdf#page=50" target="_blank" rel="noopener">อ้างอิงทำนอง</a></div></footer>
+</div><footer class="row between"><span>OYA Guitar Studio · <a href="THIRD_PARTY.md">ChordMini</a></span><a id="somRef" href="https://www.chordzaa.com/3889/" target="_blank" rel="noopener" hidden>คอร์ดอยากลืมให้หมดใจ</a><div id="losoRefs" class="row" hidden><a href="https://www.dochord.com/33869/" target="_blank" rel="noopener">คอร์ด 5 นาที</a><a href="https://chordify.net/chords/loso-songs/5-nath-chords" target="_blank" rel="noopener">โครงเพลง</a><a href="https://songbpm.com/%40loso/5-ywv3y" target="_blank" rel="noopener">จังหวะ</a></div><div id="changRefs" class="row"><a href="https://www.chordzaa.com/1002/" target="_blank" rel="noopener">อ้างอิงคอร์ด</a><a href="https://oho.ipst.ac.th/download/document/scratch2/stemscratch2.pdf#page=50" target="_blank" rel="noopener">อ้างอิงทำนอง</a></div></footer>
 </main>
 <audio id="audio" preload="metadata"></audio>
 <dialog id="modal">
@@ -273,9 +278,9 @@ dialog input{margin-top:6px}
 <p class="small">MP3, WAV หรือ M4A สูงสุด 15 นาทีและ 90 MB • ChordMini โหลดโมเดลและตัวรันรวมประมาณ 39 MB เมื่อใช้ครั้งแรก วิเคราะห์ในเครื่อง ไม่อัปโหลดเพลง</p>
 <label>หรือวางลิงก์ YouTube<input type="text" id="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off"></label>
 <button type="submit" class="primary">เปิดเพลงจาก YouTube</button>
-<p class="small">เพลงช้างและ 5 นาที มีคอร์ดฝึกให้ทันที เพลงอื่นเลือกไฟล์เสียงเวอร์ชันเดียวกันเพื่อแกะคอร์ดคู่กับคลิป</p>
+<p class="small">เพลงช้าง, 5 นาที และอยากลืมให้หมดใจ มีคอร์ดฝึกทันที คลิปอื่นเปิดแล้วเลือกฟังเสียงแท็บหรือไมค์</p>
 
-<p class="small">ลิงก์ใช้เปิดคลิป การแกะอัตโนมัติต้องมีไฟล์เสียงที่คุณมีสิทธิ์ใช้งาน</p>
+<p class="small">ใช้เสียงที่คุณมีสิทธิ์ใช้งาน ฟังสดจะแสดงคอร์ดตามเสียงที่ได้ยิน เลือกไฟล์คู่คลิปเพื่อแกะทั้งเพลงด้วย ChordMini</p>
 <button id="default" type="button" class="outline">กลับไปเพลงช้าง</button><div id="error" role="alert"></div>
 </form>
 </dialog>
@@ -315,10 +320,14 @@ let composition=['G','D','Em','C','G','D','C','G'];
 function read(key,fallback){try{return JSON.parse(localStorage.getItem('oya.guitar.'+key))??fallback}catch{return fallback}}
 function save(key,data){try{localStorage.setItem('oya.guitar.'+key,JSON.stringify(data))}catch{$('notice').textContent='บันทึกลงเครื่องไม่ได้ ยังเล่นต่อได้ในหน้านี้'}}
 const old=read('song',[]);if(Array.isArray(old)&&old.length===8&&old.every(c=>common.includes(c)))composition=old;
-const LOSO='RUmsBDWFyjw';
+const LOSO='RUmsBDWFyjw', SOM='b_z9AaeSKGw';
 let analysisType="",inferred=false,bpmFound=false,offset=0,busy=false,analysisId=0,fileBeat=null,guideTempo=84;
 const losoMode=()=>source==='yt'&&mode!==2&&video===LOSO;
-const builtIn=()=>losoMode()&&!manual.length;
+const somMode=()=>source==='yt'&&mode!==2&&video===SOM;
+const builtIn=()=>(losoMode()||somMode())&&!manual.length;
+const chartForVideo=()=>somMode()?somChart:chart;
+const initialBeat=()=>video===ytID?16.5:video===LOSO?3.45:0;
+const initialTempo=()=>video===LOSO?122:video===SOM?60:80;
 const hasPulse=()=>!custom()||builtIn()||bpmFound;
 const pattern=()=> $('pattern').value==='pop'?['↓','–','↓','↑','–','↑','↓','↑']:['↓','↓','↓','↓'];
 // Beginner arrangement in beats. The MV and the local audio are separate sources.
@@ -339,18 +348,34 @@ passage('Bm A Bm A Bm A G G');
 passage('D F#m G A',3);passage(hook);
 passage('Em A Bm Bm',11);passage('A A A A');
 let beatCount=0;for(const item of chart){item.at=beatCount;beatCount+=item.beats}
+// Som O practice arrangement. The original recording uses extended chords.
+// Start and section times are estimates. Keep this separate from detected/user marks.
+const somChart=[];
+let somBeats=0;
+function somBars(groups){
+ for(const c of groups.split(' ')){
+  somChart.push({at:somBeats,beats:4,c});somBeats+=4
+ }
+}
+const somVerse='D F#m Bm A',somRise='Bm F#m G A A',somChorus='D F#m Bm A D F#m G A D';
+somBars('D F#m Bm F A');
+somBars(somVerse);somBars(somVerse);somBars(somRise);somBars(somChorus);
+somBars(somVerse);somBars(somRise);somBars(somChorus);
+somBars('G F#m G F#m G G A A');
+somBars('E G#m C#m B E G#m A B');
+somBars('E G#m C#m B E');
 const local=()=>source==='guide'||mode===2, custom=()=>!local()&&(source==='file'||video!==ytID||manual.length>0);
 const grid=()=>mode===2?composition:standard;
 const step=()=>60/tempo;
-function duration(){return local()?32*step():source==='file'?audio.duration||0:(ready&&player.getDuration())||(video===ytID?125:video===LOSO?317:0)}
+function duration(){return local()?32*step():source==='file'?audio.duration||0:(ready&&player.getDuration())||(video===ytID?125:video===LOSO?317:video===SOM?276:0)}
 function marks(){
- if(builtIn())return chart.map(({c,at})=>({c,t:first+at*step()}));
+ if(builtIn())return chartForVideo().map(({c,at})=>({c,t:first+at*step()}));
  if(custom())return manual;
  return grid().map((c,i)=>({c,t:first+i*4*step()}))
 }
 function place(){
  if(custom()){
-  const list=builtIn()?chart:manual;let lo=0,hi=list.length;
+  const list=builtIn()?chartForVideo():manual;let lo=0,hi=list.length;
   while(lo<hi){let j=(lo+hi)>>1;let t=builtIn()?first+list[j].at*step():list[j].t;if(t<=position+.003)lo=j+1;else hi=j}
   return lo-1
  }
@@ -388,7 +413,7 @@ function sample(n){
 function note(n,t,v){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=sample(n);g.gain.value=v;s.connect(g);g.connect(bus);s.start(t)}
 function strum(c,t,delay=.017,v=1,up=false){if(!chords[c])return;let k=0;for(const j of up?[5,4,3,2]:[0,1,2,3,4,5]){const f=chords[c][0][j];if(f!=='x')note([40,45,50,55,59,64][j]+Number(f),t+k++*delay,v)}}
 function audition(c,slow=false){if(!c)return;pause();sound();strum(c,ctx.currentTime+.012,slow?.32:.019,slow?1.6:1.1)}
-function setPlay(on){playing=on;$('quick').innerHTML=icon(on?'pause':'play')+(on?'พัก':'เริ่มเล่น');$('play').innerHTML=icon(on?'pause':'play');$('play').setAttribute('aria-label',on?'หยุดชั่วคราว':'เล่น')}
+function setPlay(on){playing=on;if(!on)window.oyaLive?.onPause();$('quick').innerHTML=icon(on?'pause':'play')+(on?'พัก':'เริ่มเล่น');$('play').innerHTML=icon(on?'pause':'play');$('play').setAttribute('aria-label',on?'หยุดชั่วคราว':'เล่น')}
 function pause(){
  if(playing&&local())position=Math.min(duration(),basePos+ctx.currentTime-baseTime);
  if(!local()){if(source==='file')audio.pause();else if(ready)player.pauseVideo()}
@@ -446,7 +471,8 @@ function strip(){
  el.dataset.index=i;let lab=document.createElement('small');lab.textContent=custom()?time(Math.round(Math.max(0,t))):'ห้อง '+(i+1);
  el.append(lab,document.createTextNode(mode===1&&(!show||i!==active)?'?':c))
  });
- if(!entries.length)container.replaceChildren(document.createTextNode('เลือกไฟล์เสียงเพื่อแกะคอร์ด หรือกดใส่คอร์ดเอง'));
+ container.classList.toggle('empty',!entries.length);
+ if(!entries.length)container.replaceChildren(document.createTextNode(source==='yt'?'คอร์ดจะเรียงตรงนี้เมื่อเริ่มฟัง หรือเลือกไฟล์เสียงคู่คลิปเพื่อแกะทั้งเพลง':'เลือกไฟล์เสียงเพื่อเริ่มแกะคอร์ด'));
 }
 function paint(force=false){
  const i=place(),beat=(position-first)/step(),b=beat>=0?Math.floor(beat)%4:-1,d=duration();
@@ -482,7 +508,7 @@ function paint(force=false){
  const active=$('strip').querySelector('.active');
  if(active){
   let done=beat%4/4;
-  if(custom()){const t=builtIn()?first+chart[i].at*step():manual[i].t,stop=builtIn()?t+chart[i].beats*step():manual[i+1]?.t||duration();done=(position-t)/Math.max(.01,stop-t)}
+  if(custom()){const t=builtIn()?first+chartForVideo()[i].at*step():manual[i].t,stop=builtIn()?t+chartForVideo()[i].beats*step():manual[i+1]?.t||duration();done=(position-t)/Math.max(.01,stop-t)}
   active.style.setProperty('--done',Math.min(100,Math.max(0,done*100))+'%')
  }
 }
@@ -504,16 +530,20 @@ function layout(){
  $('markers').hidden=true;$('undo').disabled=!undo.length;
  $('songs').hidden=mode===2;
  $('chang').setAttribute('aria-pressed',basic||yt&&video===ytID);$('loso').setAttribute('aria-pressed',losoMode());
+ $('somo').setAttribute('aria-pressed',somMode());$('somRef').hidden=!somMode();
  $('losoRefs').hidden=!losoMode();$('changRefs').hidden=!(basic||yt&&video===ytID);
- $('aiActions').hidden=!ext||!manual.length;
+ $('aiActions').hidden=!ext||(!manual.length&&!builtIn());
+ $('hook').textContent=somMode()?'ฮุกแรก ≈ 1:12':'ฮุกแรก';
+ $('solo').textContent=somMode()?'ท่อนเชื่อม':'ดนตรี 1:30';
+ $('tail').textContent=somMode()?'เปลี่ยนคีย์':'ท่อนท้าย';
  $('analysis').hidden=!ext;$('bind').hidden=!yt;
  $('sync').hidden=!yt||!builtIn()&&(video!==ytID||manual.length>0);
  $('sections').hidden=!builtIn();$('shift').hidden=!ext||!manual.length;
  $('offset').value=offset.toFixed(2);
  $('sourceLabel').textContent=inferred?(analysisType||'วิเคราะห์จากไฟล์')+' · '+(bpmFound?tempo+' BPM':'จังหวะยังไม่ชัด')+' · '+manual.length+' จุด':custom()&&!builtIn()?manual.length?'คอร์ดที่ใส่เอง':'ลิงก์นี้ยังไม่มีคอร์ด':'คอร์ดฝึก · เวลาโดยประมาณ';
- if(losoMode()){
-  $('title').textContent='5 นาที';
-  $('subtitle').textContent='LOSO · Official MV · '+(hasPulse()?tempo+' BPM · ':'')+'4/4';
+ if(losoMode()||somMode()){
+  $('title').textContent=somMode()?'อยากลืมให้หมดใจ':'5 นาที';
+  $('subtitle').textContent=(somMode()?'ส้มโอ Stage Fighter · คอร์ดฝึกโดยประมาณ · ':'LOSO · Official MV · ')+(hasPulse()?tempo+' BPM · ':'')+'4/4';
   $('lesson').lastChild.textContent='ฝึกเพลงช้าง';
   $('hint').textContent='↓ ดีดลง   ↑ ดีดขึ้น   – ผ่านสายโดยไม่ดีด · ลูกศรเป็นแบบฝึก ปรับเวลาให้ตรงกับเสียงได้';
  }else $('lesson').lastChild.textContent='ฉบับฝึก';
@@ -521,9 +551,18 @@ function layout(){
  if(inferred&&ext)$('subtitle').textContent=(losoMode()?'LOSO · ':'')+'ประมาณจากไฟล์เสียง · ตรวจคอร์ดด้วยการฟัง';
  if(!local()&&custom()&&!builtIn()&&!manual.length)$('subtitle').textContent=source==='file'?'ไฟล์ในเครื่อง · ตรวจสอบผลด้านล่าง':'เลือกไฟล์เวอร์ชันเดียวกันเพื่อแกะคอร์ด';
  if(builtIn())$('skill').textContent='แบบฝึก 4/4';
+ if(somMode()&&builtIn())$('sourceLabel').textContent='คอร์ดฝึกแบบง่าย · เวลาโดยประมาณ · ปรับจุดเริ่มและ BPM ได้';
+ if(yt&&custom()&&!builtIn()&&!manual.length){
+  $('subtitle').textContent='เปิดเพลงแล้วเลือกวิธีฟัง เพื่อให้คอร์ดขึ้นตามเสียง';
+  $('hint').textContent='Chrome บนคอมพิวเตอร์เลือกแท็บ OYA พร้อมเสียง หรือเปิดลำโพงแล้วเลือกฟังผ่านไมค์';
+  $('sourceLabel').textContent='แกะจากไฟล์ได้ทั้งเพลง';
+  $('skill').textContent='รอเสียงเพลง'
+ }
+ if(yt&&analysisType==='ฟังสด')$('subtitle').textContent='คอร์ดจากช่วงที่ฟัง · บันทึกเฉพาะคอร์ดและเวลาในเครื่อง';
+ if(window.oyaLive)window.oyaLive.render();
  $('coach').hidden=!hasPulse();document.querySelector('#fingers .beats').hidden=!hasPulse();loopUI();paint(true)
 }
-function switchMode(m){if(busy){$('result').textContent='รอวิเคราะห์เสร็จก่อนเปลี่ยนโหมด';return}pause();if(mode!==2)guideTempo=tempo;mode=m;position=0;show=false;quizIndex=-2;pointA=pointB=null;loop=false;$('notice').textContent='';
+function switchMode(m){if(busy){$('result').textContent='รอวิเคราะห์เสร็จก่อนเปลี่ยนโหมด';return}pause();window.oyaLive?.stop();if(mode!==2)guideTempo=tempo;mode=m;position=0;show=false;quizIndex=-2;pointA=pointB=null;loop=false;$('notice').textContent='';
  if(mode===2){first=0;tempo=84}
  else if(source==='yt'){position=ready?player.getCurrentTime()||0:0;restoreYT()}
  else if(source==='file'){position=audio.currentTime;tempo=guideTempo;first=(fileBeat?.phase||0)+offset}else tempo=guideTempo
@@ -572,17 +611,18 @@ function parseYT(input){
  return typeof id==='string'&&/^[a-zA-Z0-9_-]{11}$/.test(id)?id:null
  }catch{return null}
 }
-function storeYT(){if(source==='yt'&&mode!==2)save(video,{tempo,first,manual,inferred,bpmFound,offset,analysisType})}
+function storeYT(){if(source==='yt'&&mode!==2)save(video,{tempo,first,manual,inferred,bpmFound,offset,analysisType,somAdjusted:video===SOM})}
 function restoreYT(){
- const data=read(video,{})||{};first=Number.isFinite(data.first)?data.first:video===ytID?16.5:video===LOSO?3.45:0;tempo=data.tempo>=36&&data.tempo<=240?+data.tempo:video===LOSO?122:80;
+ const data=read(video,{})||{};first=Number.isFinite(data.first)?data.first:initialBeat();tempo=data.tempo>=36&&data.tempo<=240?+data.tempo:initialTempo();
  analysisType=typeof data.analysisType==='string'?data.analysisType:'';inferred=data.inferred===true;bpmFound=data.bpmFound===true;offset=Number.isFinite(data.offset)?data.offset:0;
- manual=Array.isArray(data.manual)?data.manual.filter(m=>m&&Object.hasOwn(chords,m.c)&&Number.isFinite(m.t)&&m.t>=-600):[]
+ manual=Array.isArray(data.manual)?data.manual.filter(m=>m&&Object.hasOwn(chords,m.c)&&Number.isFinite(m.t)&&m.t>=-600):[];
+ if(video===SOM&&!manual.length&&data.tempo===80&&!data.first&&!data.somAdjusted)tempo=60
 }
 function rates(list){
  $('rate').replaceChildren();list.filter(r=>r>=.5&&r<=1.5).forEach(r=>$('rate').add(new Option(r+'×',r)));$('rate').value='1'
 }
 function resetSource(name){
- pause();stopInference();analysisType='';trackVersion++;analysisId++;setBusy(false);$('result').textContent='';inferred=bpmFound=false;fileBeat=null;offset=0;original=[];$('pattern').value='down';if(player?.destroy){player.destroy();player=null}
+ window.oyaLive?.stop();pause();stopInference();analysisType='';trackVersion++;analysisId++;setBusy(false);$('result').textContent='';inferred=bpmFound=false;fileBeat=null;offset=0;original=[];$('pattern').value='down';if(player?.destroy){player.destroy();player=null}
  $('screen').innerHTML='<div id="player"></div>';
  ready=false;audio.pause();audio.removeAttribute('src');audio.load();if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=''}
  source=name;position=0;first=0;tempo=84;mode=0;manual=[];show=false;lastIndex=-2;quizIndex=-2;pointA=pointB=null;loop=false;taps=[];$('notice').textContent='';rates([1])
@@ -638,8 +678,8 @@ $('remove').onclick=()=>{pause();if(custom()&&place()>=0)manual.splice(place(),1
 let original=[];
 $('resetMarks').onclick=()=>{
  if(!confirm('คืนค่าคอร์ดและเวลาของเพลงนี้?'))return;
- pause();offset=0;first=source==='yt'?(video===ytID?16.5:video===LOSO?3.45:0):fileBeat?.phase||0;
- tempo=source==='file'?fileBeat?.bpm||80:video===LOSO?122:80;
+ window.oyaLive?.stop();analysisType=source==='file'?analysisType:'';pause();offset=0;first=source==='yt'?(initialBeat()):fileBeat?.phase||0;
+ tempo=source==='file'?fileBeat?.bpm||80:initialTempo();
  manual=source==='file'?original.slice():[];inferred=source==='file'&&manual.length>0;bpmFound=inferred&&!!fileBeat?.bpm;$('result').textContent='';syncManual()
 };
 $('add').onclick=()=>{pause();$('error').textContent='';$('modal').showModal()};
@@ -783,7 +823,7 @@ async function transcribe(buffer, progress=()=>{}, cancelled=()=>false){
  return {events,bpm,phase}
 }
 function setBusy(flag){
- busy=flag;$('example').disabled=flag;
+ busy=flag;window.oyaLive?.render();$('example').disabled=flag;
  $('tutorMode').disabled=flag;$('studySong').disabled=flag;
  if(!flag)$('statusAI').textContent='';
  for(const id of ['bind','resetMarks','mark','remove','offset','early','late'])$(id).disabled=flag;
@@ -803,10 +843,10 @@ for(const [id,bar] of Object.entries({intro:0,hook:28,solo:42,tail:110})){
  $(id).onclick=()=>{
   if(!ready){$('notice').textContent='รอ YouTube สักครู่';return}
   $('clear').click();
-  seek(id==='solo'?90:first+bar*4*step());play()
+  seek(somMode()?first+({intro:0,hook:18,solo:45,tail:53})[id]*4*step():id==='solo'?90:first+bar*4*step());play()
  }
 }
-$('bind').onclick=()=>{pause();$('paired').click()};
+$('bind').onclick=()=>{window.oyaLive?.stop();pause();$('paired').click()};
 $('paired').onchange=e=>handleFile(e,true);
 $('file').onchange=e=>handleFile(e,false);
 async function handleFile(e,paired){
@@ -840,10 +880,12 @@ async function handleFile(e,paired){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('classroom').hidden&&e.target===document.body&&!$('modal').open){e.preventDefault();$('play').click()}});
-$('chang').onclick=guide;$('loso').onclick=()=>openYT(LOSO);
-if(new URLSearchParams(location.search).get('song')===LOSO)openYT(LOSO);else guide();
+$('somo').onclick=()=>openYT(SOM);$('chang').onclick=guide;$('loso').onclick=()=>openYT(LOSO);
+const requestedVideo=new URLSearchParams(location.search).get('song')||'';
+if(/^[a-zA-Z0-9_-]{11}$/.test(requestedVideo))openYT(requestedVideo);else guide();
 animate()
 </script>
 <script src="example.js"></script>
-<script src="teacher.js"></script>
+<script src="live.js"></script>
+<script src="teacher.js?v=2"></script>
 </body></html>

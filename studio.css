@@ -41,3 +41,11 @@
  #rhythm span{font-size:18px}
 }
 @media(max-width:380px){#tutorDiagram{width:39%}#grip{font-size:12px}#tools nav button{font-size:13px}}
+#songs{flex-wrap:wrap}
+#strip.empty{display:block;line-height:1.55;color:var(--dim);font-size:14px}
+#livePanel{background:#28253b;border:1px solid #46405f;border-radius:15px;padding:14px;display:grid;gap:9px}
+#livePanel .buttons{gap:7px}
+#livePanel button{font-size:14px;padding:7px 11px;min-height:38px}
+#liveText{color:#d8d2ed}
+#endLive{color:#252016;background:#ffcaa9}
+@media(max-width:700px){#tools #songs{justify-content:center}#tools #songs button{font-size:13px;padding:6px 8px}}

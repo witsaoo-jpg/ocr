@@ -136,7 +136,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('classroom').hidden){stop();$('advice').textContent='พักแล้ว กลับมาฝึกต่อได้เลย'}});
  window.addEventListener('pagehide',()=>{if(checking)stop()});
  $('downloadChart').onclick=()=>{
-  const rows=manual.map(e=>[e.t.toFixed(3),e.end?.toFixed(3)??'',e.c,String(e.label||'').replace(/[^A-Za-z0-9:#]/g,''),e.uncertain?'?':''].join(','));
+  const rows=marks().map(e=>[e.t.toFixed(3),e.end?.toFixed(3)??'',e.c,String(e.label||'').replace(/[^A-Za-z0-9:#]/g,''),e.uncertain?'?':''].join(','));
   const file=new Blob(['\uFEFFเริ่ม (วินาที),จบ (วินาที),คอร์ดฝึก,ChordMini,ตรวจซ้ำ\n'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
   const link=document.createElement('a');link.download='OYA-chords.csv';link.href=URL.createObjectURL(file);link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),10000)
