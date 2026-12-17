@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>OYA Guitar Studio · เพลงช้าง</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6f6fb;--dim:#abaabd;--green:#baff6b;--panel:#191922;--line:#343440;--purple:#bcacff;--base:#101016}
+body{margin:0;background:radial-gradient(75% 500px at 35% 0,#211d32,transparent),var(--base);color:var(--ink);font:16px/1.5 system-ui,Thonburi,"Leelawadee UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#282833;border:1px solid transparent;border-radius:12px;min-height:43px;padding:8px 15px;font-weight:600;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button:hover,a.btn:hover,select:hover{filter:brightness(1.15);border-color:#62616e}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a7c6ff;outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block;flex-shrink:0}
+a{color:var(--purple)}
+input:not([type=range]){background:#101017;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input[type=range]{accent-color:var(--green);cursor:pointer;min-height:26px;margin:0}
+p,h1,h2{margin:0}h1{font-size:clamp(27px,4vw,38px);line-height:1.3;letter-spacing:-.6px;overflow-wrap:anywhere}h2{font-size:18px}
+.wrap{width:min(1090px,93%);margin:auto}
+.row,header .wrap,nav,.brand,.group,.controls,.tempo,.align,.beats,.buttons{display:flex;align-items:center;gap:12px}
+.between,header .wrap{justify-content:space-between}
+.row,.controls,.align,.buttons{flex-wrap:wrap}
+header{background:#101016ed;border-bottom:1px solid #ffffff12}
+header .wrap{min-height:78px}
+.brand{font-size:19px;letter-spacing:-.5px;gap:9px;font-weight:750;white-space:nowrap}
+.brand b{color:var(--green)}
+nav{gap:4px}
+nav button,.ghost{color:var(--dim);background:transparent}
+nav button[aria-pressed=true]{background:#302d40;color:#e4daff}
+.primary,button[aria-pressed=true].switch{background:var(--green);color:#151c11}
+.outline{background:transparent;border-color:#494956}
+.small,small{font-size:14px;color:var(--dim)}
+.intro{margin:27px 0 19px}
+.intro p{margin-top:5px}
+.group{gap:3px;background:#0f0f15;padding:5px;border:1px solid #32313c;border-radius:15px}
+.group button{background:transparent;color:var(--dim);font-size:15px;padding:7px 14px;min-height:38px}
+.group button[aria-pressed=true]{background:#37334a;color:white}
+.grid{display:grid;grid-template-columns:1.19fr 1fr;gap:18px}
+.card,.cover{background:var(--panel);border:1px solid var(--line);border-radius:23px;min-width:0}
+.cover{position:relative;overflow:hidden;display:grid;place-items:center;background:#201d32;min-height:228px}
+#poster{width:100%;height:100%;position:absolute;inset:0}
+#poster svg{width:100%;height:100%}
+#screen{background:#000;width:100%;align-self:center;aspect-ratio:16/9;min-height:202px}
+#screen iframe{width:100%;height:100%;display:block;border:0}
+#fingers{padding:21px 25px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.eyebrow{color:var(--green);font-weight:650;font-size:15px}
+#number,.mono{font-variant-numeric:tabular-nums}
+#shape{width:43%;max-width:172px;margin:auto 0}
+#shape svg{width:100%}
+#chord{font:750 clamp(60px,8vw,89px)/1 system-ui;letter-spacing:-4px}
+#next{color:var(--purple);font-size:20px;font-weight:700}
+.note{font-size:13px;color:var(--dim)}
+.beats{gap:6px}
+.beats span{background:#2a2a35;border-radius:10px;flex:1;text-align:center;padding:7px 2px;font-size:18px;color:#bdbdcf}
+.beats span.lit{color:#111623;background:var(--green);font-weight:bold}
+#action{margin-top:17px;padding:20px 24px}
+#strip{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin:15px 0 12px}
+#strip button{display:grid;gap:1px;justify-items:center;padding:8px 1px 10px;background:#262630;color:#fff;border:1px solid var(--line);font-size:24px;position:relative;overflow:hidden}
+#strip small{font-size:12px;font-weight:500}
+#strip button.active{color:var(--green);border-color:var(--green);background:#263325}
+#strip button.active small{color:var(--green)}
+#strip button:after{content:"";position:absolute;height:4px;bottom:0;left:0;width:var(--done,0%);background:var(--green)}
+#strip.sparse{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+.controls{justify-content:space-between;margin-top:10px}
+.controls .buttons{gap:6px}
+.controls button{min-width:44px;padding:9px}
+#play{border-radius:50%;width:57px;height:57px;box-shadow:0 0 22px #baff6b29}
+#play svg{width:26px;height:26px}
+.tempo{font-size:14px}
+.tempo input{width:clamp(90px,14vw,175px)}
+.tempo strong{min-width:66px}
+#pos{flex:1;width:100%}
+.progress{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--dim)}
+#extra{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+#extra button,#extra select,.compact{font-size:14px;padding:7px 11px}
+#extra input{width:78px}
+#extra .row{gap:8px;margin:8px 0}
+#feedback{color:var(--green);margin:8px 0 0}
+#quiz,#edit{margin:14px 0}
+#palette,#answers{margin-top:9px;gap:6px}
+#palette button,#answers button{min-width:52px}
+#palette button[aria-pressed=true]{background:var(--purple);color:#171323}
+#hint{margin-top:10px;color:#c4bddb}
+footer{padding:18px 1px 23px;font-size:13px;color:var(--dim)}
+footer a{text-decoration:none}
+dialog{background:#1c1c28;color:var(--ink);border:1px solid #4b485e;width:min(460px,92%);border-radius:22px;padding:22px}
+dialog::backdrop{background:#06060cd9}
+dialog form>*{margin-top:14px}
+dialog h2{font-size:21px}
+dialog button:not(.ghost){width:100%}
+dialog label{display:block}
+dialog input{margin-top:6px}
+#notice,#error{color:#ffbf89;font-size:14px}
+#notice:not(:empty){margin-top:12px}
+#preview{gap:5px}
+#reveal{padding:6px 12px;font-size:14px}
+#skill{font-size:13px;background:#2f2c43;color:#dbd0ff;border-radius:9px;padding:6px 11px}
+#fileArt{position:relative;text-align:center;color:white;padding:24px;background:#191332e8;border-radius:22px;max-width:90%;overflow-wrap:anywhere}
+#fileArt svg{margin:auto auto 12px;width:44px;height:44px}
+@media(max-width:860px){header .wrap{flex-wrap:wrap;padding:14px 0;gap:12px}nav{order:3;width:100%}nav button{flex:1;padding:7px 4px;font-size:15px}#fingers{padding:16px}.grid{grid-template-columns:1fr 1fr;gap:12px}#action{padding:16px}.intro{margin:18px 0 14px}.controls{gap:6px}.buttons{gap:4px}#strip{gap:6px}.tempo{gap:6px}}
+@media(max-width:700px){.wrap{width:min(94%,535px)}.grid{grid-template-columns:1fr}.cover{min-height:0;aspect-ratio:16/8.8}.cover.video{aspect-ratio:auto;min-height:202px}.intro{gap:11px}.intro .group{width:100%}.group button{flex:1}.brand{font-size:17px}#add{padding:7px 11px;font-size:14px}#strip{grid-template-columns:repeat(4,1fr)}#strip button{font-size:21px;padding:4px 0 7px}#fingers{gap:6px;padding:13px 16px}#shape{max-width:126px}#action{margin-top:12px;padding:14px}#chord{font-size:60px}.controls{justify-content:center;gap:12px}.tempo{width:100%;justify-content:center}.tempo input{flex:1}.controls .buttons{gap:4px}.beats span{padding:5px}#fingers .note{font-size:12px}#fingers .mid{justify-content:space-around}.mid>div:first-child{min-width:108px}nav button{gap:5px}#play{width:52px;height:52px}.controls button{min-width:42px}.controls .buttons:first-child{flex:1;justify-content:center}.intro p{font-size:13px}footer{justify-content:center!important}#preview{font-size:13px}#preview svg{width:16px}}
+@media(max-width:380px){.brand{font-size:15px}nav button{font-size:14px}nav svg{display:none}#action{padding:10px}.controls{gap:5px}.controls button{padding:7px;min-width:37px}#fingers .note{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="35" height="38" viewBox="0 0 36 38" aria-hidden="true"><path fill="#baff6b" d="M2 7Q18-4 34 7Q39 17 21 35Q18 38 15 35Q-3 17 2 7Z"/><path d="M9 15v4m6-10v15m6-13v11m6-8v4" stroke="#101016" stroke-width="3" stroke-linecap="round"/></svg><span><b>OYA</b> Guitar Studio</span></div>
+<nav aria-label="โหมด"><button data-icon="play" aria-pressed="true">เล่นตาม</button><button data-icon="ear">แกะคอร์ด</button><button data-icon="music">แต่งเพลง</button></nav>
+<button id="add" class="primary" data-icon="plus">เพิ่มเพลง</button>
+</div></header>
+<main class="wrap">
+<section class="intro row between">
+<div><h1 id="title">เพลงช้าง</h1><p id="subtitle" class="small"></p></div>
+<div class="group" id="sources"><button id="lesson" data-icon="guitar">ฉบับฝึก</button><button id="youtube" data-icon="yt">YouTube</button></div>
+</section>
+<div class="grid">
+<div class="cover">
+<div id="poster">
+<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ช้างน้อยใส่หูฟังเล่นกีตาร์กลางแสงดาว">
+<defs>
+<linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#292356"/><stop offset=".55" stop-color="#7253c2"/><stop offset="1" stop-color="#ff96a3"/></linearGradient>
+<linearGradient id="skin" x2=".6" y2="1"><stop stop-color="#e1daff"/><stop offset="1" stop-color="#9782de"/></linearGradient>
+<linearGradient id="wood" x2=".3" y2="1"><stop stop-color="#ffe380"/><stop offset="1" stop-color="#ff8744"/></linearGradient>
+<radialGradient id="planet"><stop stop-color="#fffcc0"/><stop offset="1" stop-color="#ffd18e"/></radialGradient>
+<path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#fff6cf"/>
+</defs>
+<rect width="600" height="340" fill="url(#sky)"/>
+<circle cx="307" cy="189" r="153" fill="#ffdcbb" opacity=".15"/><circle cx="307" cy="189" r="139" fill="url(#planet)"/>
+<path fill="#5b469e" d="M0 175Q65 203 100 243Q150 214 238 270L416 283Q533 187 600 192V340H0Z"/>
+<path fill="#31285f" d="M0 239Q140 260 205 308L370 312Q524 229 600 244V340H0Z"/>
+<path fill="#231e44" d="M0 274Q67 311 213 302T600 282V340H0Z"/>
+<g fill="#fff1cb"><use href="#star" x="80" y="82"/><use href="#star" x="516" y="57"/><use href="#star" x="410" y="88"/><use href="#star" x="171" y="37"/><use href="#star" x="545" y="208"/><use href="#star" x="127" y="262"/><circle cx="43" cy="153" r="3"/><circle cx="473" cy="124" r="3"/><circle cx="343" cy="25" r="2"/><circle cx="142" cy="104" r="3"/></g>
+<g fill="#bdff7f" font-size="54" font-weight="700"><text transform="translate(98 192) rotate(-17)">♫</text><text transform="translate(458 114) rotate(15)">♪</text></g>
+<ellipse cx="295" cy="313" rx="165" ry="14" fill="#17142f"/>
+<g stroke="#29214b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M190 293Q168 230 249 192H331Q409 202 389 301Z" fill="#baff80"/>
+<ellipse cx="211" cy="292" rx="41" ry="30" fill="url(#skin)"/><ellipse cx="365" cy="290" rx="44" ry="31" fill="url(#skin)"/>
+<path d="M198 294q1-15 12-7 8-12 14 1m130 6q2-15 12-7 9-12 15 1" stroke="#e6deff" stroke-width="8" fill="none"/>
+<path d="M208 150C178-2 385-17 375 141" stroke-width="22" fill="none"/><path d="M208 150C178-2 385-17 375 141" stroke="#caff86" stroke-width="10" fill="none"/>
+<path d="M245 107C159 39 128 183 201 193Q237 201 250 170M338 104C423 38 460 176 386 194Q344 202 334 175" fill="url(#skin)"/>
+<path d="M223 124C181 77 165 165 209 171M355 120C397 77 424 152 376 172" fill="#edadd9" stroke="none"/>
+<path d="M211 146Q207 58 290 58Q375 57 371 150Q378 214 291 214Q206 214 211 146Z" fill="url(#skin)"/>
+<rect x="181" y="115" width="35" height="64" rx="15" fill="#342a61" transform="rotate(-8 198 147)"/><rect x="368" y="113" width="35" height="64" rx="15" fill="#342a61" transform="rotate(8 385 145)"/>
+<path d="M190 132l4 28m198-30-4 28" stroke="#beff67" stroke-width="8"/>
+<path d="M240 143q11 14 22 0m57 0q11 14 22 0" fill="none"/>
+<path d="M239 166h10m82-1h10" stroke="#f397b2" stroke-width="10"/>
+<g transform="rotate(-17 312 239)">
+<path fill="url(#wood)" d="M284 210C238 160 190 220 217 265Q238 301 281 274C307 260 331 293 354 256Q377 203 325 198Q305 202 284 210Z"/>
+<circle cx="298" cy="237" r="25" fill="#58243c" stroke="#fff4b6"/>
+<rect x="327" y="225" width="161" height="24" rx="3" fill="#763c4c"/>
+<path d="M480 222l49-5 4 34-52 2Z" fill="#f7a560"/>
+<path d="M495 218v-7m19 5v-7m-19 45v7m19-8v7m-259-41v36"/>
+<path d="M255 231h261m-261 6h261m-261 6h261" stroke="#fff4c7" stroke-width="1.6"/>
+<path d="M395 251q-13-23 1-25 5-12 14-5 10-5 12 7l-1 17q-6 16-26 6Z" fill="url(#skin)"/>
+</g>
+<path d="M207 213Q196 251 247 255Q267 254 265 236Q264 224 245 224L230 206" fill="url(#skin)"/>
+<path d="M277 158Q275 219 318 210Q342 204 333 182Q326 171 315 184Q307 191 306 158" fill="url(#skin)"/>
+<path d="M283 176l10-1m-6 13 11-3" stroke="#8876c6" stroke-width="3"/>
+</g>
+</svg></div>
+<div id="screen" hidden><div id="player"></div></div>
+<div id="fileArt" hidden><span data-icon="music"></span><strong id="fileLabel"></strong></div>
+</div>
+<section class="card" id="fingers">
+<div class="row between"><span class="eyebrow" id="current">คอร์ดตอนนี้</span><button class="ghost compact" id="preview" data-icon="speaker">ฟังทีละสาย</button></div>
+<div class="row between mid"><div><div id="chord">D</div><span class="small">ถัดไป </span><span id="next"></span></div><div id="shape"></div></div>
+<div class="row between"><span class="note" id="legend">× ข้ามสาย · ○ สายเปิด · 1 ชี้ 2 กลาง 3 นาง 4 ก้อย</span></div>
+<div class="beats"><span>1 ↓</span><span>2 ↓</span><span>3 ↓</span><span>4 ↓</span></div>
+</section>
+</div>
+<section class="card" id="action">
+<div class="row between"><h2 id="section">ลำดับคอร์ด</h2><span id="skill">ดีดลง 4 ครั้งต่อห้อง</span></div>
+<div id="strip"></div>
+<div id="quiz" hidden><div class="row between"><b>ฟังแล้วลองทายคอร์ดนี้</b><button id="reveal">เฉลย</button></div><div id="answers" class="buttons"></div><div id="feedback" role="status"></div></div>
+<div id="edit" hidden><div class="row between"><b id="editLabel"></b><button id="undo" class="compact">ย้อนกลับ</button></div><div class="buttons" id="palette"></div></div>
+<div class="progress mono"><span id="clock">0:00</span><input id="pos" type="range" min="0" max="32" step=".05" value="0" aria-label="ตำแหน่งเพลง"><span id="end"></span></div>
+<div class="controls">
+<div class="buttons"><button id="home" class="ghost" data-icon="reset" aria-label="เริ่มใหม่"></button><button id="prev" class="ghost" data-icon="prev" aria-label="ห้องก่อนหน้า"></button><button id="play" class="primary" data-icon="play" aria-label="เล่น"></button><button id="forward" class="ghost" data-icon="next" aria-label="ห้องถัดไป"></button><button id="loop" class="switch" data-icon="repeat" aria-label="วนซ้ำ" aria-pressed="false"></button></div>
+<label class="tempo" id="tempo">ความเร็ว<input id="bpm" type="range" min="48" max="156" value="84" step="1"><strong id="speed"></strong></label>
+<button id="melody" class="switch compact" aria-pressed="true" data-icon="music">ทำนอง</button>
+</div>
+<div id="extra" hidden>
+<div class="row"><select id="rate" aria-label="ความเร็วคลิป"><option value="1">1×</option></select><button id="a">ตั้ง A</button><button id="b">ตั้ง B</button><button id="clear">ล้าง A–B</button><a class="small" target="_blank" rel="noopener" id="external">เปิดใน YouTube ↗</a></div>
+<div id="sync" class="row"><button id="anchor">เริ่มห้อง 1 ตรงนี้</button><label>วินาที <input id="start" type="number" value="0" min="0" step=".1"></label><label>BPM <input id="pulse" type="number" value="96" min="36" max="240"></label><button id="tap">เคาะจังหวะ</button></div>
+<div class="row"><button id="mark">ใส่คอร์ด ณ เวลานี้</button><button id="remove">ลบจุดนี้</button><button id="resetMarks">คืนค่าเริ่มต้น</button></div>
+<div class="buttons" id="markers" hidden></div>
+</div>
+<p id="hint" class="small"></p><p id="notice" role="status"></p>
+</section>
+<footer class="row between"><span>OYA Guitar Studio</span><div class="row"><a href="https://www.chordzaa.com/1002/" target="_blank" rel="noopener">อ้างอิงคอร์ด</a><a href="https://oho.ipst.ac.th/download/document/scratch2/stemscratch2.pdf#page=50" target="_blank" rel="noopener">อ้างอิงทำนอง</a></div></footer>
+</main>
+<audio id="audio" preload="metadata"></audio>
+<dialog id="modal">
+<div class="row between"><h2>เพิ่มเพลง</h2><button class="ghost" id="close" aria-label="ปิด">✕</button></div>
+<form id="load">
+<label>ลิงก์ YouTube<input type="text" id="url" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off"></label>
+<button type="submit" class="primary">เปิดเพลงจาก YouTube</button>
+<p class="small">ปรับความเร็ว วนช่วง A–B แล้วแตะใส่คอร์ดตามที่ได้ยิน</p>
+<label>หรือเลือกไฟล์เสียงในเครื่อง<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a"></label>
+<p class="small">ประมาณคอร์ดจากไฟล์ในเครื่องแบบทดลอง ไม่มีการอัปโหลดไฟล์</p>
+<button id="default" type="button" class="outline">กลับไปเพลงช้าง</button><div id="error" role="alert"></div>
+</form>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const icons={
+play:'<path fill="currentColor" d="M6 4L20 12 6 20Z"/>',pause:'<path stroke-width="5" d="M8 5v14m8-14v14"/>',
+plus:'<path d="M12 4v16M4 12h16"/>',music:'<path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/>',
+ear:'<path d="M3 14V9a9 9 0 0118 0v5M3 12h4v8H5q-2 0-2-2ZM21 12h-4v8h2q2 0 2-2Z"/>',
+prev:'<path fill="currentColor" d="M19 5L8 12l11 7ZM5 5v14"/>',next:'<path fill="currentColor" d="M5 5l11 7-11 7ZM19 5v14"/>',
+repeat:'<path d="M17 2l4 4-4 4M3 11V9q0-3 3-3h14M7 22l-4-4 4-4m14-1v2q0 3-3 3H4"/>',
+reset:'<path d="M3 4v6h6M3 10a9 9 0 119 11q-6 0-8-5"/>',
+speaker:'<path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/>',
+yt:'<rect x="1" y="4" width="22" height="16" rx="5" fill="#ff3650" stroke="none"/><path fill="white" stroke="none" d="M10 8l7 4-7 4Z"/>',
+guitar:'<path d="M14 8Q10 5 8 10q-7 1-5 7 3 7 9 3l2-4q5-1 2-6l6-6-2-2Z"/><circle cx="10" cy="14" r="2"/>'};
+function icon(k){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[k]+'</svg>'}
+all('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
+const chords={D:['xx0232','000132'],Em:['022000','023000'],A:['x02220','001230'],G:['320003','210003'],C:['x32010','032010'],Am:['x02210','002310'],E:['022100','023100'],Dm:['xx0231','000231'],F:['xx3211','003211'],A7:['x02020','001020'],D7:['xx0212','000213'],G7:['320001','320001'],B7:['x21202','021304'],Bm:['x24432','013421'],B:['x24442','012341'],Cm:['x35543','013421'],Fm:['133111','134111'],Gm:['355333','134111'],'C#':['x46664','012341'],'C#m':['x46654','013421'],'D#':['xx1343','001342'],'D#m':['xx1342','001342'],'F#':['244322','134211'],'F#m':['244222','134111'],'G#':['466544','134211'],'G#m':['466444','134111'],'A#':['x13331','012341'],'A#m':['x13321','013421']};
+chords['D#'][1]='001243';
+const common=Object.keys(chords).slice(0,14);
+const standard=['D','D','D','Em','D','D','A','D'];
+const songNotes=[
+ 69,null,null,null,69,null,null,null,
+ 69,null,69,69,69,66,64,66,
+ 69,null,62,null,69,66,64,66,
+ 62,null,64,null,null,null,null,null,
+ 62,59,62,62,59,57,62,null,
+ 62,59,62,62,59,57,62,null,
+ 69,null,71,null,69,null,66,null,
+ 64,null,62,null,null,null,null,null
+];
+const ytID='kMwodsPwrSQ',audio=$('audio'),nav=all('nav button');
+let source='guide',mode=0,video=ytID,player=null,ready=false,loading=false,fileName='',objectUrl='',playing=false,position=0,tempo=84,first=0,loop=false,melody=true,pointA=null,pointB=null,manual=[],show=false,lastIndex=-1,lastBeat=-1,baseTime=0,basePos=0,lastTick=-1,ctx,bus,quizIndex=-1,undo=[],taps=[],trackVersion=0,markerTime=0;
+let composition=['G','D','Em','C','G','D','C','G'];
+function read(key,fallback){try{return JSON.parse(localStorage.getItem('oya.guitar.'+key))??fallback}catch{return fallback}}
+function save(key,data){try{localStorage.setItem('oya.guitar.'+key,JSON.stringify(data))}catch{$('notice').textContent='บันทึกลงเครื่องไม่ได้ ยังเล่นต่อได้ในหน้านี้'}}
+const old=read('song',[]);if(Array.isArray(old)&&old.length===8&&old.every(c=>common.includes(c)))composition=old;
+const local=()=>source==='guide'||mode===2, custom=()=>!local()&&(source==='file'||video!==ytID||manual.length>0);
+const grid=()=>mode===2?composition:standard;
+const step=()=>60/tempo;
+function duration(){return local()?32*step():source==='file'?audio.duration||0:ready?player.getDuration()||(video===ytID?125:0):video===ytID?125:0}
+function marks(){return custom()?manual:grid().map((c,i)=>({c,t:first+i*4*step()}))}
+function place(){if(custom())return manual.findLastIndex(p=>p.t<=position+.01);let beat=(position-first)/step();return beat<0?-1:Math.floor(beat/4)%8}
+const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function button(text,fn,target){let el=document.createElement('button');el.textContent=text;el.onclick=fn;$(target).append(el);return el}
+function diagram(name){
+ if(!chords[name])return '<div style="font-size:65px;text-align:center;color:var(--purple)">♪</div>';
+ const [f,n]=chords[name],max=Math.max(4,...[...f].map(x=>+x||0));
+ let svg='<svg viewBox="0 0 162 '+(32+max*24)+'" role="img" aria-label="คอร์ด '+name+' เฟรตเรียงจากสาย 6 ไป 1 '+f.split('').join(' ')+'">';
+ for(let i=0;i<=max;i++)svg+='<path d="M16 '+(26+24*i)+'h130" stroke="'+(i?'#797889':'#e3e1f9')+'" stroke-width="'+(i?1:5)+'"/>';
+ for(let i=0;i<6;i++){let x=16+i*26;svg+='<path d="M'+x+' 26v'+max*24+'" stroke="#bbb9ca" stroke-width="'+(2.3-.27*i)+'"/>'}
+ for(let i=0;i<6;i++){let x=16+i*26,y=14+24*Number(f[i]);svg+=+f[i]?'<circle cx="'+x+'" cy="'+y+'" r="11.4" fill="#baff6b"/><text x="'+x+'" y="'+(y+5)+'" fill="#162212" font-size="15" font-weight="bold" text-anchor="middle">'+n[i]+'</text>':'<text x="'+x+'" y="17" fill="#dedcec" font-size="19" text-anchor="middle">'+(f[i]==='x'?'×':'○')+'</text>'}
+ return svg+'</svg>'
+}
+const bank=new Map();
+function sound(){
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)()}
+ if(ctx.state==='suspended')ctx.resume().catch(()=>$('notice').textContent='แตะเล่นอีกครั้งเพื่อเปิดเสียง');
+ if(!bus){bus=ctx.createGain();bus.connect(ctx.destination)}
+}
+function quiet(){if(bus){bus.gain.setTargetAtTime(0,ctx.currentTime,.009);bus=null}}
+function sample(n){
+ if(bank.has(n))return bank.get(n);
+ let rate=ctx.sampleRate,b=ctx.createBuffer(1,rate*2,rate),out=b.getChannelData(0),f=440*2**((n-69)/12);
+ for(let h=1;h<=8;h++){
+ let w=2*Math.PI*f*h*(1+.000016*h*h)/rate,a=.115*Math.sin(.68*h)/h,decay=Math.exp(-(2.4+h*.55)/rate);
+ for(let j=0;j<out.length;j++){out[j]+=a*Math.sin(w*j);a*=decay}
+ }
+ for(let j=0;j<out.length;j++)out[j]*=Math.min(1,j/(rate*.002),(out.length-j)/(rate*.03));
+ bank.set(n,b);return b
+}
+function note(n,t,v){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=sample(n);g.gain.value=v;s.connect(g);g.connect(bus);s.start(t)}
+function strum(c,t,delay=.017,v=1){if(!chords[c])return;let k=0;[...chords[c][0]].forEach((f,j)=>{if(f!=='x')note([40,45,50,55,59,64][j]+Number(f),t+k++*delay,v)})}
+function audition(c,slow=false){if(!c)return;pause();sound();strum(c,ctx.currentTime+.012,slow?.32:.019,slow?1.6:1.1)}
+function setPlay(on){playing=on;$('play').innerHTML=icon(on?'pause':'play');$('play').setAttribute('aria-label',on?'หยุดชั่วคราว':'เล่น')}
+function pause(){
+ if(playing&&local())position=Math.min(duration(),basePos+ctx.currentTime-baseTime);
+ if(!local()){if(source==='file')audio.pause();else if(ready)player.pauseVideo()}
+ setPlay(false);quiet()
+}
+function restart(){basePos=position;baseTime=ctx.currentTime;lastTick=Math.ceil(position*2/step()-.05)-1}
+function play(){
+ if(position>=duration()-.02)position=0;
+ if(loop&&pointB!==null&&(position>=pointB||position<pointA))seek(pointA);
+ if(local()){quiet();sound();restart();setPlay(true)}
+ else if(source==='file'){audio.play().catch(()=>$('notice').textContent='เล่นไฟล์นี้ไม่ได้ ลองใช้ MP3 หรือ WAV')}
+ else if(ready)player.playVideo();else $('notice').textContent='รอ YouTube หรือเลือกฉบับฝึกเพื่อเล่นทันที';
+}
+function seek(t){
+ position=Math.max(0,Math.min(duration(),t));
+ if(local()&&playing){quiet();sound();restart()}
+ if(!local()){if(source==='file'&&audio.readyState)audio.currentTime=position;else if(ready&&source==='yt')player.seekTo(position,true)}
+ paint(true)
+}
+function loopUI(){$('loop').setAttribute('aria-pressed',loop);$('a').textContent=pointA===null?'ตั้ง A':'A '+pointA.toFixed(1)+'s';$('b').textContent=pointB===null?'ตั้ง B':'B '+pointB.toFixed(1)+'s'}
+function animate(){
+ if(playing){
+ if(local()){
+ position=basePos+ctx.currentTime-baseTime;
+ if(position>=duration()){if(loop){position=position%duration();restart()}else{pause();position=0;paint(true)}}
+ if(playing){
+ let tick=Math.floor(position*2/step()+.0001);
+ if(lastTick!==tick){
+ lastTick=tick;let t=ctx.currentTime+.01;
+ if(tick%2===0)strum(grid()[Math.floor(tick/8)],t,.016,tick%8===0?.9:.53);
+ if(melody&&mode!==2&&songNotes[tick])note(songNotes[tick],t,1.65)
+ }
+ }
+ }else{
+ position=source==='file'?audio.currentTime:ready?player.getCurrentTime()||0:position;
+ if(loop&&pointB!==null&&position>=pointB)seek(pointA)
+ }
+ paint()
+ }
+ requestAnimationFrame(animate)
+}
+function strip(){
+ const container=$('strip');container.replaceChildren();container.classList.toggle('sparse',custom());
+ const entries=marks(),active=place(),offset=custom()?Math.max(0,Math.min(entries.length-8,active-2)):0;
+ entries.slice(offset,offset+8).forEach(({c,t},k)=>{
+ let i=offset+k;
+ const el=button('',()=>{
+ if(local()){pause();seek(t);audition(c)}else{seek(t)}
+ },'strip');
+ el.dataset.index=i;let lab=document.createElement('small');lab.textContent=custom()?time(t):'ห้อง '+(i+1);
+ el.append(lab,document.createTextNode(mode===1&&!show?'?':c))
+ });
+ if(!entries.length)container.textContent='ฟังคลิปแล้วแตะ “ใส่คอร์ด ณ เวลานี้” เพื่อเริ่มแกะเพลง';
+}
+function paint(force=false){
+ const i=place(),beat=(position-first)/step(),b=beat>=0?Math.floor(beat)%4:-1,d=duration();
+ $('pos').max=d||1;$('pos').value=position;$('clock').textContent=time(position);$('end').textContent=time(d);
+ if(i!==lastIndex||force){
+ const entries=marks(),c=entries[i]?.c,n=entries[i+1]?.c||(!custom()&&(loop||!local())?entries[0]?.c:null);
+ if(quizIndex!==i){show=false;quizIndex=i;$('feedback').textContent=''}
+ const hidden=mode===1&&!show;
+ $('chord').textContent=hidden?'?':c||'–';$('next').textContent=hidden?'?':n||'–';$('shape').innerHTML=diagram(hidden?'':c);
+ $('current').textContent=i<0?'เตรียมตัว':mode===1?'ลองฟังเสียง':'คอร์ดตอนนี้';
+ $('legend').textContent=hidden?'ฟังแล้วเลือกคำตอบด้านล่าง':'× ข้ามสาย · ○ สายเปิด · 1 ชี้ 2 กลาง 3 นาง 4 ก้อย';
+ $('preview').disabled=!c;$('preview').lastChild.textContent=mode===1?'ฟังคอร์ด':'ฟังทีละสาย';
+ $('reveal').textContent=show?'ซ่อน':'เฉลย';$('reveal').disabled=!c;
+ $('editLabel').textContent='เลือกคอร์ดให้ห้อง '+(i+1);
+ all('#palette button').forEach(e=>e.setAttribute('aria-pressed',e.textContent===c));
+ $('remove').disabled=!custom()||i<0;
+ strip();
+ all('#strip button').forEach(el=>el.classList.toggle('active',+el.dataset.index===i));
+ lastIndex=i;
+ }
+ if(force||b!==lastBeat){all('.beats span').forEach((el,j)=>el.classList.toggle('lit',j===b&&!custom()));lastBeat=b}
+ const active=$('strip').querySelector('.active');
+ if(active&&!custom())active.style.setProperty('--done',(beat%4)*25+'%')
+}
+function layout(){
+ const ext=!local(),yt=ext&&source==='yt',basic=!ext&&mode!==2;
+ nav.forEach((el,i)=>el.setAttribute('aria-pressed',i===mode));
+ $('title').textContent=mode===2?'เพลงของฉัน':source==='file'?fileName:video!==ytID&&yt?'เพลงจาก YouTube':'เพลงช้าง';
+ $('subtitle').textContent=mode===2?'8 ห้อง · เก็บคอร์ดไว้ในเครื่องนี้':basic?'ฉบับฝึกกีตาร์   ·   คีย์ D   ·   3 คอร์ด   ·   4/4':source==='file'?'ไฟล์ในเครื่อง · คอร์ดประมาณการ':video===ytID?'KidsOnCloud · คอร์ดฝึกคีย์ D · เวลาโดยประมาณ':'ใส่คอร์ดเองตามเวลาในวิดีโอ';
+ $('sources').hidden=mode===2;$('lesson').setAttribute('aria-pressed',basic);$('youtube').setAttribute('aria-pressed',yt);
+ $('youtube').lastChild.textContent=source==='file'?'เพลงช้างบน YouTube':'YouTube';
+ $('screen').hidden=!yt;document.querySelector('.cover').classList.toggle('video',yt);
+ $('poster').hidden=yt;$('fileArt').hidden=!(ext&&source==='file');$('fileLabel').textContent=fileName;
+ $('quiz').hidden=mode!==1;$('edit').hidden=mode!==2;$('melody').hidden=!basic;$('tempo').hidden=ext;$('extra').hidden=!ext;$('sync').hidden=!yt||video!==ytID||manual.length>0;$('external').hidden=!yt;
+ $('section').textContent=mode===1?'ลองแกะคอร์ด':custom()?'คอร์ดตามเวลา':'ลำดับคอร์ด';
+ $('skill').textContent=custom()?'แตะเพื่อข้ามไปยังคอร์ด':'ดีดลง 4 ครั้งต่อห้อง';
+ $('speed').textContent=tempo+' BPM';$('bpm').value=tempo;$('pulse').value=tempo;$('start').value=first;
+ $('hint').textContent=mode===2?'แตะห้องแล้วเลือกคอร์ดใหม่ เปิดวนซ้ำแล้วลองฮัมทำนองของตัวเอง':mode===1?'เลือกห้อง ฟังเสียง แล้วลองตอบโดยไม่ดูตำแหน่งนิ้ว':basic?'แตะห้องเพื่อฟังทีละคอร์ด หรือกด ▶ แล้วดีดลงตามตัวเลข':source==='file'?'ตรวจคอร์ดอีกครั้งด้วยการฟัง ใช้ปุ่มใส่คอร์ดเพื่อแก้ได้':custom()?'เลือกจุดเริ่ม A และจุดจบ B เพื่อวนฟังท่อนที่อยากแกะ':'คอร์ดฝึกและเวลายังไม่ได้ยืนยันกับคลิป กดเริ่มห้อง 1 เมื่อได้ยินคำร้องแรก แล้วเคาะจังหวะตามเพลง';
+ $('markers').hidden=true;$('undo').disabled=!undo.length;
+ document.querySelector('.beats').hidden=custom();loopUI();paint(true)
+}
+function switchMode(m){pause();mode=m;position=0;show=false;quizIndex=-2;pointA=pointB=null;loop=false;$('notice').textContent='';
+ if(mode===2){first=0;tempo=84}
+ else if(source==='yt'){position=ready?player.getCurrentTime()||0:0;restoreYT()}
+ else if(source==='file'){position=audio.currentTime}
+ layout()
+}
+nav.forEach((el,i)=>el.onclick=()=>switchMode(i));
+$('play').onclick=()=>playing?pause():play();
+$('home').onclick=()=>seek(0);
+$('prev').onclick=()=>seek(custom()?manual[Math.max(0,place()-1)]?.t||0:first+(Math.floor((position-first)/step()/4+.001)-1)*4*step());
+$('forward').onclick=()=>seek(custom()?manual[place()+1]?.t??0:first+(Math.floor((position-first)/step()/4+.001)+1)*4*step()>=duration()?0:first+(Math.floor((position-first)/step()/4+.001)+1)*4*step());
+$('pos').oninput=e=>seek(+e.target.value);
+$('loop').onclick=()=>{loop=!loop;loopUI();if(loop&&pointB!==null)seek(pointA)};
+$('bpm').oninput=e=>{let beat=position/step();tempo=+e.target.value;$('speed').textContent=tempo+' BPM';seek(beat*step())};
+$('melody').onclick=()=>{melody=!melody;$('melody').setAttribute('aria-pressed',melody)};
+$('preview').onclick=()=>audition(marks()[place()]?.c,mode!==1);
+$('reveal').onclick=()=>{pause();show=!show;paint(true)};
+common.forEach(c=>button(c,()=>{
+ if(place()<0)return;let i=place();undo.push(composition.slice());if(undo.length>60)undo.shift();composition[i]=c;save('song',composition);audition(c);layout()
+},'palette'));
+$('undo').onclick=()=>{if(undo.length){pause();composition=undo.pop();save('song',composition);layout()}};
+function answers(){
+ $('answers').replaceChildren();const pool=custom()?[...new Set([...manual.map(p=>p.c),...common.slice(0,6)])]:['D','Em','A'];
+ pool.forEach(c=>button(c,()=>{pause();let correct=marks()[place()]?.c;if(!correct){$('feedback').textContent='เลือกช่วงที่มีคอร์ดก่อนนะ';return}
+ show=c===correct;$('feedback').textContent=show?'ถูกแล้ว! ลองเล่น '+c+' บนกีตาร์ดู':'นี่คือเสียง '+c+' ลองฟังเทียบอีกครั้ง';audition(c);paint(true)},'answers'))
+}
+function parseYT(input){
+ try{
+ const u=new URL(input.trim()),host=u.hostname.toLowerCase().replace(/^(www|m|music)[.]/,'');
+ if(!['https:','http:'].includes(u.protocol))return null;
+ let id=host==='youtu.be'?u.pathname.slice(1):['youtube.com','youtube-nocookie.com'].includes(host)?(u.pathname==='/watch'?u.searchParams.get('v'):/^\/(shorts|embed|live)\//.test(u.pathname)?u.pathname.split('/')[2]:null):null;
+ return typeof id==='string'&&/^[a-zA-Z0-9_-]{11}$/.test(id)?id:null
+ }catch{return null}
+}
+function storeYT(){if(source==='yt'&&mode!==2)save(video,{tempo,first,manual})}
+function restoreYT(){
+ const data=read(video,{})||{};first=Number.isFinite(data.first)?data.first:0;tempo=data.tempo>=36&&data.tempo<=240?+data.tempo:96;
+ manual=Array.isArray(data.manual)?data.manual.filter(m=>m&&Object.hasOwn(chords,m.c)&&Number.isFinite(m.t)&&m.t>=0):[]
+}
+function rates(list){
+ $('rate').replaceChildren();list.filter(r=>r>=.5&&r<=1.5).forEach(r=>$('rate').add(new Option(r+'×',r)));$('rate').value='1'
+}
+function resetSource(name){
+ pause();trackVersion++;if(player?.destroy){player.destroy();player=null}
+ $('screen').innerHTML='<div id="player"></div>';
+ ready=false;audio.pause();audio.removeAttribute('src');audio.load();if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=''}
+ source=name;position=0;first=0;tempo=84;mode=0;manual=[];show=false;lastIndex=-2;quizIndex=-2;pointA=pointB=null;loop=false;taps=[];$('notice').textContent='';rates([1])
+}
+function guide(){resetSource('guide');video=ytID;layout();answers()}
+$('lesson').onclick=guide;
+$('default').onclick=()=>{$('modal').close();guide()};
+$('youtube').onclick=()=>openYT(source==='yt'?video:ytID);
+function openYT(id){
+ resetSource('yt');video=id;restoreYT();layout();answers();
+ $('external').href='https://www.youtube.com/watch?v='+video;
+ $('notice').textContent='กำลังเปิด YouTube…';
+ if(window.YT?.Player)mount();
+ else if(!loading){loading=true;let s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{loading=false;if(source==='yt')fail()};document.head.append(s)}
+ let version=trackVersion;setTimeout(()=>{if(version===trackVersion&&!ready)fail()},12000)
+}
+function fail(){$('notice').textContent='โหลดคลิปไม่ได้ ลองเปิดใน YouTube หรือกลับไปฉบับฝึก'}
+window.onYouTubeIframeAPIReady=()=>{loading=false;if(source==='yt')mount()};
+function mount(){
+ const version=trackVersion;
+ player=new YT.Player('player',{videoId:video,host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
+ onReady:e=>{if(version!==trackVersion)return;ready=true;$('notice').textContent='';rates(e.target.getAvailablePlaybackRates());paint(true)},
+ onError:()=>{if(version===trackVersion){ready=false;setPlay(false);fail()}},
+ onPlaybackRateChange:e=>{if(version===trackVersion)$('rate').value=e.data},
+ onStateChange:e=>{
+ if(version!==trackVersion||!ready)return;if(mode===2){if(e.data===1)player.pauseVideo();return}
+ if(e.data===1){quiet();setPlay(true);$('notice').textContent=''}
+ if(e.data===2||e.data===0){position=player.getCurrentTime()||0;setPlay(false);paint(true);if(e.data===0&&loop){seek(pointA||0);player.playVideo()}}
+ }
+ }})
+}
+$('rate').onchange=e=>{if(source==='file')audio.playbackRate=+e.target.value;else if(ready)player.setPlaybackRate(+e.target.value)};
+$('a').onclick=()=>{pointA=position;pointB=null;loop=false;loopUI();$('notice').textContent='เลือกเวลาจบ แล้วกดตั้ง B'};
+$('b').onclick=()=>{if(pointA===null)pointA=0;if(position<pointA+.6){$('notice').textContent='ตั้ง B หลัง A อย่างน้อย 0.6 วินาที';return}
+ pointB=position;loop=true;loopUI();seek(pointA);$('notice').textContent='วนช่วง A–B แล้ว กดปุ่มวนซ้ำเพื่อปิด'};
+$('clear').onclick=()=>{loop=false;pointA=pointB=null;loopUI();$('notice').textContent=''};
+$('anchor').onclick=()=>{first=+position.toFixed(2);storeYT();layout()};
+$('start').onchange=e=>{first=Math.max(0,Math.min(duration(),+e.target.value));storeYT();layout()};
+$('pulse').onchange=e=>{tempo=Math.max(36,Math.min(240,Math.round(+e.target.value)));storeYT();layout()};
+$('tap').onclick=()=>{
+ let now=performance.now();if(now-taps.at(-1)>2300)taps=[];taps.push(now);taps=taps.slice(-8);
+ if(taps.length>1){let bpm=Math.round(60000*(taps.length-1)/(now-taps[0])/(+$('rate').value||1));if(bpm>=36&&bpm<=240){tempo=bpm;storeYT();layout()}}
+ $('notice').textContent=taps.length===1?'เคาะตามเพลงอีก 3 ครั้ง':'เคาะ '+taps.length+' ครั้ง · '+tempo+' BPM'
+};
+$('mark').onclick=()=>{pause();markerTime=position;$('markers').hidden=!$('markers').hidden};
+function syncManual(){manual.sort((a,b)=>a.t-b.t);storeYT();layout();answers()}
+Object.keys(chords).forEach(c=>button(c,()=>{
+ if(!custom())manual=marks();
+ manual=manual.filter(m=>Math.abs(markerTime-m.t)>.28);manual.push({t:markerTime,c});syncManual();audition(c);
+ $('notice').textContent='ใส่ '+c+' ที่ '+markerTime.toFixed(1)+' วินาทีแล้ว'
+},'markers'));
+$('remove').onclick=()=>{pause();if(custom()&&place()>=0)manual.splice(place(),1);syncManual()};
+let original=[];
+$('resetMarks').onclick=()=>{if(!confirm('คืนค่าคอร์ดและเวลาของเพลงนี้?'))return;pause();first=0;tempo=96;manual=source==='file'?original.slice():[];syncManual()};
+$('add').onclick=()=>{pause();$('error').textContent='';$('modal').showModal()};
+$('close').onclick=()=>$('modal').close();
+$('load').onsubmit=e=>{e.preventDefault();let id=parseYT($('url').value);if(!id){$('error').textContent='ตรวจลิงก์อีกครั้ง ใช้ลิงก์ youtube.com หรือ youtu.be ของวิดีโอ';return}
+ $('modal').close();openYT(id);$('url').value=''};
+audio.onplay=()=>{if(source==='file'&&mode!==2){quiet();setPlay(true)}};
+audio.onpause=()=>{if(source==='file'&&mode!==2)setPlay(false)};
+audio.onended=()=>{if(source==='file'&&mode!==2&&loop){seek(pointA||0);play()}};
+audio.onloadedmetadata=()=>{if(source==='file')paint(true)};
+audio.onerror=()=>{if(source==='file'&&audio.hasAttribute('src'))$('notice').textContent='อุปกรณ์นี้เปิดไฟล์ไม่ได้ ลองใช้ MP3 หรือ WAV'};
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';$('modal').close();
+ resetSource('file');fileName=file.name;original=[];objectUrl=URL.createObjectURL(file);audio.src=objectUrl;layout();answers();rates([.5,.75,1,1.25,1.5]);
+ const version=trackVersion;
+ if(file.size>25e6){$('notice').textContent='ไฟล์ใหญ่กว่า 25 MB ใช้การใส่คอร์ดเองได้';return}
+ $('notice').textContent='กำลังประมาณคอร์ดในเครื่อง…';
+ try{
+ sound();const buffer=await ctx.decodeAudioData(await file.arrayBuffer());
+ if(version!==trackVersion)return;
+ const result=await analyze(buffer,version);
+ if(version!==trackVersion)return;
+ original=result;if(!manual.length){manual=result.slice();layout();answers()}
+ $('notice').textContent=result.length?'ประมาณคอร์ดหลักทุก 2 วินาที สูงสุด 5 นาที อาจคลาดเคลื่อน โดยเฉพาะเพลงที่มีหลายเครื่องดนตรี':'ยังแยกคอร์ดไม่ได้ ลองใส่คอร์ดเอง'
+ }catch{if(version===trackVersion)$('notice').textContent='วิเคราะห์เสียงไม่ได้ ลองใส่คอร์ดเองหรือเปลี่ยนไฟล์'}
+};
+// Windowed Goertzel filters, combined over octaves for major/minor triads.
+async function analyze(buffer,version){
+ const pcm=buffer.getChannelData(0),rate=buffer.sampleRate,skip=Math.max(1,Math.floor(rate/8000)),N=3072;
+ const labels=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+ const coef=Array.from({length:48},(_,i)=>2*Math.cos(2*Math.PI*440*2**((i+40-69)/12)*skip/rate));
+ const win=Float32Array.from({length:N},(_,j)=>.5-.5*Math.cos(j*2*Math.PI/(N-1)));
+ let out=[];
+ for(let t=0;t<Math.min(buffer.duration,300);t+=2){
+ if(version!==trackVersion)return [];
+ const p=Array(12).fill(0),x=new Float32Array(N);
+ for(const dt of [.08,.72,1.36]){
+ let at=Math.floor((t+dt)*rate);if(at>=pcm.length)continue;
+ for(let j=0;j<N;j++)x[j]=win[j]*(pcm[at+j*skip]||0);
+ coef.forEach((c,i)=>{let a=0,b=0;for(let j=0;j<N;j++){let v=x[j]+c*a-b;b=a;a=v}p[(40+i)%12]+=Math.sqrt(Math.max(0,a*a+b*b-c*a*b))})
+ }
+ let best=0,label='';
+ for(let k=0;k<12;k++)for(let third of [3,4]){
+ const score=1.12*p[k]+p[(k+third)%12]+.94*p[(k+7)%12];
+ if(score>best){best=score;label=labels[k]+(third===3?'m':'')}
+ }
+ if(best>1&&label!==out.at(-1)?.c)out.push({t,c:label});
+ if(t%10===0)await new Promise(resolve=>setTimeout(resolve,0))
+ }
+ return out
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&!$('modal').open){e.preventDefault();$('play').click()}});
+guide();animate()
+</script>
+</body></html>
