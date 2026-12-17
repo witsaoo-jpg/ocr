@@ -1,2 +1,0 @@
-# ocr
-Oil Consumption Rate
