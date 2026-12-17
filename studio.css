@@ -1,0 +1,43 @@
+#mainModes{padding:4px}
+#mainModes button{padding:8px 18px;font-size:16px}
+#mainModes button[aria-pressed=true]{background:#35314c;color:#e4ddff}
+#tools{margin-top:16px;gap:8px}
+#tools nav{order:initial;width:auto}
+#tools #songs{margin-top:0}
+#tools nav button{font-size:14px;padding:7px 11px;min-height:37px;white-space:nowrap}
+#tools+.intro{margin-top:18px}
+#statusAI:empty{display:none}
+#statusAI{margin:12px 0;color:var(--green)}
+#origin{color:var(--purple);font-size:14px}
+#origin:empty{display:none}
+#modelChoice{display:flex;align-items:center;gap:8px;font-size:14px}
+#engine{padding:5px 8px;font-size:14px}
+#targets{margin-bottom:16px;gap:7px}
+#targets button{min-width:55px;font-size:18px}
+#targets button[aria-pressed=true]{background:#263325;border-color:var(--green);color:var(--green)}
+.lessonCard{display:flex;flex-direction:column;gap:17px;padding:23px;justify-content:space-between}
+#classroom .grid{grid-template-columns:1fr 1fr}
+#goal{font-size:clamp(52px,6vw,80px);font-weight:800;line-height:1.1;letter-spacing:-.05em}
+#grip{margin-top:14px;font-size:14px;line-height:1.8}
+#tutorDiagram{width:43%;max-width:190px}
+#tutorDiagram svg{width:100%}
+#pace,#advice{color:#dcd4ff}
+#rhythm span{font-size:21px}
+.review{margin-top:17px;background:linear-gradient(115deg,#232034,#191922)}
+.return{margin:18px 0}
+#course{max-width:100%}
+#mic.listening{background:#ffc8bd;color:#201526}
+#classroom .buttons{gap:8px}
+#studySong{background:#38304d;color:#e8deff}
+@media(max-width:860px){
+ #mainModes{order:3;width:100%}#mainModes button{flex:1;padding:6px 3px}
+ #tools nav{width:100%}#tools{justify-content:center}
+ #tools nav button{padding:5px;font-size:14px}
+ .lessonCard{padding:16px;gap:12px}
+ #classroom .grid{grid-template-columns:1fr}
+ #grip{font-size:13px}
+ #classroom .buttons button{font-size:14px;padding:8px 10px}
+ #course,#advance{width:100%}
+ #rhythm span{font-size:18px}
+}
+@media(max-width:380px){#tutorDiagram{width:39%}#grip{font-size:12px}#tools nav button{font-size:13px}}
